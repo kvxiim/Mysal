@@ -230,13 +230,13 @@ const Header = ({ user, view, setView }) => {
   ];
   return (
     <header className="bg-white border-b sticky top-0 z-30" style={{ borderColor: LINE }}>
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="flex items-center justify-between h-16">
-          <button onClick={() => setView('home')} className="flex items-center gap-3">
-            <div className="w-9 h-9 flex items-center justify-center font-black text-white text-xs tracking-tight" style={{ background: RED }}>
+      <div className="max-w-7xl mx-auto px-4 md:px-6">
+        <div className="flex items-center justify-between h-14 md:h-16">
+          <button onClick={() => setView('home')} className="flex items-center gap-2 md:gap-3">
+            <div className="w-8 h-8 md:w-9 md:h-9 flex items-center justify-center font-black text-white text-[10px] md:text-xs tracking-tight" style={{ background: RED }}>
               MY<br/>SAL
             </div>
-            <div className="text-sm font-bold tracking-tight" style={{ color: INK }}>MY SAL</div>
+            <div className="text-sm font-bold tracking-tight hidden sm:block" style={{ color: INK }}>MY SAL</div>
           </button>
 
           <nav className="hidden md:flex items-center gap-1">
@@ -254,7 +254,7 @@ const Header = ({ user, view, setView }) => {
             ))}
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 md:gap-3">
             <div className="hidden sm:flex items-center gap-1.5 text-xs font-bold" style={{ color: RED }}>
               <Sparkles size={14} />
               {user.tokens.toLocaleString()}
@@ -262,12 +262,27 @@ const Header = ({ user, view, setView }) => {
             <NotificationBell />
             <MessagingIcon />
             <button onClick={() => setView('profile')}
-              className="w-9 h-9 rounded-full flex items-center justify-center font-bold text-xs text-white"
+              className="w-8 h-8 md:w-9 md:h-9 rounded-full flex items-center justify-center font-bold text-[10px] md:text-xs text-white"
               style={{ background: `linear-gradient(135deg, ${RED}, ${RED_DARK})` }}>
               {user.initials}
             </button>
           </div>
         </div>
+
+        {/* Mobile tab bar */}
+        <nav className="md:hidden flex items-center gap-1 -mx-4 px-4 pb-2 overflow-x-auto scrollbar-hide border-t pt-2" style={{ borderColor: LINE }}>
+          {tabs.map(t => (
+            <button key={t.id} onClick={() => setView(t.id)}
+              className="px-3 py-1.5 text-[11px] font-bold tracking-wider whitespace-nowrap transition-colors"
+              style={{
+                color: view === t.id ? '#fff' : INK,
+                background: view === t.id ? RED : '#fff',
+                border: `1px solid ${view === t.id ? RED : LINE}`,
+              }}>
+              {t.label.toUpperCase()}
+            </button>
+          ))}
+        </nav>
       </div>
     </header>
   );
